@@ -95,7 +95,13 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
 
                   CustomButton(
                     text: "Send",
-                    onPressed: handleSendRequest,
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => VerificationScreen()),
+                      );
+                    },
                     color: const Color(0xFF60ACBF),
                     textColor: Colors.white,
                     borderRadius: 15,

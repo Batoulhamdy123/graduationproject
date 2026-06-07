@@ -140,7 +140,14 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                           color: Color(0xFF60ACBF))
                       : CustomButton(
                           text: "Change Password",
-                          onPressed: handleResetPassword,
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) =>
+                                      const ResetSuccessDialog()),
+                            );
+                          },
                           color: const Color(0xFF60ACBF),
                           textColor: Colors.white,
                           borderRadius: 15,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:graduationproject/auth/ResetPassword/ResetPassword.dart';
 import 'package:graduationproject/widget/custom_button.dart';
 
 class SuccessDialog extends StatelessWidget {
@@ -43,7 +44,13 @@ class SuccessDialog extends StatelessWidget {
             SizedBox(height: screenHeight * 0.03),
             CustomButton(
               text: "Ok",
-              onPressed: () => Navigator.pop(context),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => const ResetPasswordScreen()),
+                );
+              },
               color: const Color(0xFF60ACBF),
               textColor: Colors.white,
               borderRadius: 15,

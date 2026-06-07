@@ -153,7 +153,17 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             color: Color(0xFF60ACBF))
                         : CustomButton(
                             text: "Sign Up",
-                            onPressed: _handleSignUp,
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) =>
+                                        const SignUpSuccessDialog(
+                                          imagePath:
+                                              'assets/images/signupDialog.png',
+                                        )),
+                              );
+                            },
                             color: const Color(0xFF60ACBF),
                             textColor: Colors.white,
                             borderRadius: 15,

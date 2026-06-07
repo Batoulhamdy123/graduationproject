@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:graduationproject/features/MainScreen/HomePage/homePage.dart';
 import 'package:graduationproject/widget/custom_button.dart';
 
 // ... نفس الـ imports اللي عندك
@@ -53,7 +54,10 @@ class ResetSuccessDialog extends StatelessWidget {
             CustomButton(
               text: "Ok",
               onPressed: () {
-                Navigator.pop(context);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => CareerHomePage()),
+                );
               },
               color: const Color(0xFF60ACBF),
               textColor: Colors.white,

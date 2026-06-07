@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:graduationproject/auth/Customs/AuthHeader.dart';
 import 'package:graduationproject/auth/Customs/CustomAuthAppBar.dart';
+import 'package:graduationproject/auth/ResetPassword/ResetPassword.dart';
 import 'package:graduationproject/auth/Verification/ResendDialogMessage.dart';
 import 'package:graduationproject/auth/Verification/PinCode.dart';
 import 'package:graduationproject/widget/custom_button.dart';
@@ -103,7 +104,17 @@ class _VerificationScreenState extends State<VerificationScreen> {
                     ? const CircularProgressIndicator(color: Color(0xFF60ACBF))
                     : CustomButton(
                         text: "Done",
-                        onPressed: _verifyOTP,
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => const SuccessDialog(
+                                      title: "Verification Successful",
+                                      message:
+                                          "Your email has been verified successfully.",
+                                    )),
+                          );
+                        },
                         color: const Color(0xFF60ACBF),
                         textColor: Colors.white,
                         borderRadius: 15,

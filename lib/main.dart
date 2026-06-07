@@ -1,13 +1,11 @@
 import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';
-import 'package:graduationproject/auth/ForgetPassword/forgetpasswordPage.dart';
-import 'package:graduationproject/auth/ResetPassword/ResetPassword.dart';
-import 'package:graduationproject/auth/Sign%20up/SignUpPage.dart';
-import 'package:graduationproject/auth/Verification/VerificationPage.dart';
-import 'package:graduationproject/auth/login/login.dart';
-import 'package:graduationproject/features/welcomePage/welcomepage_robot.dart';
-import 'package:graduationproject/features/welcomePage/welcompage_boy.dart';
-import 'package:graduationproject/splash_screen.dart';
+import 'package:graduationproject/features/MainScreen/HomePage/homePage.dart';
+import 'package:graduationproject/features/MainScreen/MainScreen.dart';
+import 'package:graduationproject/features/Not&ViewAllScreens/Notification/NotificationsScreen.dart';
+
+import 'package:graduationproject/features/Remaining%20services/PersonalityQuestionServices/PersonalityTestScreen.dart';
+import 'package:graduationproject/widget/JobOptionsMenu.dart';
 
 void main() {
   runApp(
@@ -30,6 +28,6 @@ class MyApp extends StatelessWidget {
         builder: DevicePreview.appBuilder,
         debugShowCheckedModeBanner: false,
         title: 'Flutter Demo',
-        home: const SplashScreen());
+        home: JobOptionsMenu());
   }
 }

@@ -2,7 +2,17 @@ import 'package:flutter/material.dart';
 
 class CustomAuthAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
-  const CustomAuthAppBar({super.key, required this.title});
+  final IconData? actionIcon;
+  final String? actionImagePath;
+  final VoidCallback? onActionPressed;
+
+  const CustomAuthAppBar({
+    super.key,
+    required this.title,
+    this.actionIcon, // اختياري
+    this.actionImagePath, // اختياري
+    this.onActionPressed, // اختياري
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -22,6 +32,26 @@ class CustomAuthAppBar extends StatelessWidget implements PreferredSizeWidget {
         ),
       ),
       centerTitle: false,
+      actions: [
+        // 1️⃣ الحالة الأولى: لو باصيتي مسار صورة (Asset Image)
+        if (actionImagePath != null)
+          IconButton(
+            icon: Image.asset(
+              actionImagePath!,
+              width: 22, // تقدري تتحكمي في المقاس عشان تطلع مظبوطة زي الفيجما
+              height: 22,
+              fit: BoxFit.contain,
+              color: Colors.black,
+            ),
+            onPressed: onActionPressed ?? () {},
+          )
+        // 2️⃣ الحالة الثانية: لو ماباصيتيش صورة بس باصيتي أيقونة فلاتر عادية
+        else if (actionIcon != null)
+          IconButton(
+            icon: Icon(actionIcon, color: Colors.black, size: 22),
+            onPressed: onActionPressed ?? () {},
+          ),
+      ],
     );
   }
 
